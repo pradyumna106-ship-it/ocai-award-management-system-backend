@@ -4,8 +4,8 @@ stages:
   - deploy
 
 variables:
-  IMAGE_NAME: pradyumnajkumar/ocai-award-management-system-backend
-  IMAGE_TAG: latest
+  IMAGE_NAME: pradyumnajkumar/ocai-award-management-system
+  IMAGE_TAG: backend
 
 backend_test:
   stage: backend_test
@@ -24,9 +24,9 @@ build_image:
   before_script:
     - echo "$PASSWORD" | docker login -u "$USER_NAME" --password-stdin
   script:
-    - docker build -t "$IMAGE_NAME:$IMAGE_TAG" -t "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA" .
+    - docker build -t "$IMAGE_NAME:$IMAGE_TAG" -t "$IMAGE_NAME:$IMAGE_TAG-$CI_COMMIT_SHORT_SHA" .
     - docker push "$IMAGE_NAME:$IMAGE_TAG"
-    - docker push "$IMAGE_NAME:$CI_COMMIT_SHORT_SHA"
+    - docker push "$IMAGE_NAME:$IMAGE_TAG-$CI_COMMIT_SHORT_SHA"
 
 deploy:
   stage: deploy

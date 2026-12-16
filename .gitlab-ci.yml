@@ -34,7 +34,7 @@ deploy:
   needs: ["build_image"]
   environment:
     name: production
-    url: https://ocai-award-management-system-backend.vercel.app
+    url: https://ocai-award-management-system-backen-jet.vercel.app
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   when: manual

@@ -7,7 +7,7 @@ import nominationRouter from './route/nominationRoutes.js'
 const app = express()
 
 app.use(cors({
-    origin: "http://gondola.proxy.rlwy.net:29718/"
+    origin: "*"
 }));
 app.use(express.json())
 app.use('/api/auth', authRouter)

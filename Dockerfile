@@ -1,17 +1,18 @@
-FROM node:22-slim
+
+FROM node:22-alpine
 
 WORKDIR /app
 
-ENV NODE_ENV=production
-ENV PORT=5000
-
 COPY package*.json ./
+
 RUN npm ci --omit=dev
 
-COPY src ./src
+COPY . .
+
+ENV NODE_ENV=production
+ENV PORT=5000
+ENV FLY_PRIVATE_IP=0.0.0.0
 
 EXPOSE 5000
 
-USER node
-
-CMD ["node", "src/index.js"]
+CMD ["npm", "start"]
